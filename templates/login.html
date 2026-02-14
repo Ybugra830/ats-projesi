@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Giriş Yap - ATS Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Rajdhani', sans-serif; background: #1a1a2e; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: rgba(255, 255, 255, 0.05); padding: 2rem; border-radius: 20px; text-align: center; width: 350px; border: 1px solid rgba(255,255,255,0.1); }
+        h2 { color: #00f3ff; font-family: 'Orbitron', sans-serif; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; background: rgba(0,0,0,0.3); border: 1px solid #444; color: white; border-radius: 5px; outline: none; }
+        input:focus { border-color: #00f3ff; }
+        button { width: 100%; padding: 12px; background: transparent; color: #00f3ff; border: 1px solid #00f3ff; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 20px; transition: 0.3s; }
+        button:hover { background: #00f3ff; color: black; }
+        label { display: none; } /* Django'nun otomatik label'larını gizle */
+        .link { margin-top: 15px; font-size: 0.9rem; display: block; }
+        .link a { color: #bc13fe; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>GİRİŞ YAP</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div style="text-align:left; color:#bc13fe; font-size:0.9rem; margin-top:10px;">Kullanıcı Adı:</div>
+            {{ form.username }}
+            
+            <div style="text-align:left; color:#bc13fe; font-size:0.9rem; margin-top:10px;">Şifre:</div>
+            {{ form.password }}
+            
+            <button type="submit">SİSTEME GİR</button>
+        </form>
+        <span class="link">
+            Hesabın yok mu? <a href="{% url 'register' %}">Kayıt Ol</a>
+        </span>
+    </div>
+</body>
+</html>

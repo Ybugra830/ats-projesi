@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kayıt Ol - ATS Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Rajdhani', sans-serif; background: #1a1a2e; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: rgba(255, 255, 255, 0.05); padding: 2rem; border-radius: 20px; text-align: center; width: 400px; border: 1px solid rgba(255,255,255,0.1); }
+        h2 { color: #bc13fe; font-family: 'Orbitron', sans-serif; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 5px 0; background: rgba(0,0,0,0.3); border: 1px solid #444; color: white; border-radius: 5px; outline: none; }
+        input:focus { border-color: #bc13fe; }
+        button { width: 100%; padding: 12px; background: transparent; color: #bc13fe; border: 1px solid #bc13fe; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 20px; transition: 0.3s; }
+        button:hover { background: #bc13fe; color: white; }
+        ul { list-style: none; padding: 0; color: #ff003c; font-size: 0.8rem; text-align: left; }
+        .helptext { display: none; } /* Yardım metinlerini gizle */
+        .link { margin-top: 15px; font-size: 0.9rem; display: block; }
+        .link a { color: #00f3ff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>KAYIT OL</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {% for field in form %}
+                <div style="text-align:left; margin-top:10px; color:#00f3ff; font-size:0.9rem;">{{ field.label }}</div>
+                {{ field }}
+                {% if field.errors %}
+                    <ul>
+                        {% for error in field.errors %}
+                            <li>⚠️ {{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endfor %}
+            <button type="submit">HESAP OLUŞTUR</button>
+        </form>
+        <span class="link">
+            Zaten hesabın var mı? <a href="{% url 'login' %}">Giriş Yap</a>
+        </span>
+    </div>
+</body>
+</html>

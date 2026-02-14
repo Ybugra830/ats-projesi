@@ -1,0 +1,20 @@
+# --- GİTHUB'A GİTMEYECEK DOSYALAR ---
+
+# 1. Sanal Ortam (Çok büyük ve gereksiz)
+venv/
+env/
+.venv/
+
+# 2. Gizli Şifre Dosyası (Çok Kritik!)
+.env
+
+# 3. Python Çöp Dosyaları
+__pycache__/
+*.pyc
+
+# 4. Yerel Veritabanı (Gerek yok)
+db.sqlite3
+
+# 5. Editör Ayarları (Herkesin ayarı kendine)
+.vscode/
+.idea/

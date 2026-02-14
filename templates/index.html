@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yayın Yönetim Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon-blue: #00f3ff; --neon-purple: #bc13fe; --neon-red: #ff003c; --glass-bg: rgba(255, 255, 255, 0.05); --glass-border: rgba(255, 255, 255, 0.1); --text-color: #ffffff; --input-bg: rgba(0, 0, 0, 0.3); }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Rajdhani', sans-serif; background: radial-gradient(circle at center, #1a1a2e 0%, #16213e 50%, #0f3460 100%); background-size: cover; min-height: 100vh; color: var(--text-color); overflow-x: hidden; display: flex; flex-direction: column; align-items: center; padding: 2rem; }
+        body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px), radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px); background-size: 550px 550px, 350px 350px; z-index: -1; animation: stars 120s linear infinite; }
+        @keyframes stars { 0% { transform: translateY(0); } 100% { transform: translateY(-1000px); } }
+        h1 { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 3px; text-align: center; color: #fff; text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue); animation: glow 2s ease-in-out infinite alternate; }
+        
+        .container { display: flex; flex-direction: column; gap: 2rem; width: 95%; max-width: 1800px; justify-content: center; } 
+        .card { background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2rem; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); transition: 0.3s; position: relative; overflow: hidden; }
+        
+        /* ID İle İşlem Kutusu */
+        .quick-action-card { width: 100%; display: flex; gap: 1rem; align-items: center; justify-content: center; margin-bottom: 1rem; flex-wrap: wrap; }
+        .quick-input { max-width: 150px; padding: 10px; }
+        
+        /* Form Alanı */
+        .form-section { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .form-group { margin-bottom: 0.5rem; }
+        
+        /* Geniş Alanlar */
+        .full-width { grid-column: 1 / -1; }
+
+        label { display: block; margin-bottom: 0.3rem; color: var(--neon-blue); font-weight: 500; font-size: 0.9rem; }
+        input { width: 100%; padding: 10px; background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 8px; color: white; font-family: 'Rajdhani', sans-serif; outline: none; transition: 0.3s; }
+        input:focus { border-color: var(--neon-purple); box-shadow: 0 0 10px rgba(188, 19, 254, 0.3); }
+        
+        .btn-save { width: 100%; padding: 12px; background: transparent; color: var(--neon-blue); border: 1px solid var(--neon-blue); border-radius: 8px; font-family: 'Orbitron', sans-serif; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.3s; margin-top: 10px; }
+        .btn-save:hover { background: var(--neon-blue); color: #000; box-shadow: 0 0 20px var(--neon-blue); }
+        .btn-update { color: #00ff88; border-color: #00ff88; }
+        .btn-update:hover { background: #00ff88; box-shadow: 0 0 20px #00ff88; }
+        .btn-delete-manual { color: var(--neon-red); border-color: var(--neon-red); width: auto; padding: 10px 20px;}
+        .btn-delete-manual:hover { background: var(--neon-red); color: white; box-shadow: 0 0 20px var(--neon-red); }
+        
+        .btn-cancel { 
+            display: inline-block; 
+            text-align: center; 
+            color: var(--neon-red); 
+            text-decoration: none; 
+            font-size: 0.9rem; 
+            border: 1px solid var(--neon-red);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-cancel:hover { background: var(--neon-red); color: white; }
+
+        /* TABLO DÜZENİ */
+        .list-section { width: 100%; overflow-x: auto; padding-bottom: 20px; } 
+        table { width: 100%; border-collapse: separate; border-spacing: 0 5px; margin-top: 1rem; min-width: 2500px; }
+        th { text-align: left; padding: 12px; color: var(--neon-purple); font-family: 'Orbitron', sans-serif; border-bottom: 2px solid var(--glass-border); white-space: nowrap; font-size: 0.9rem; position: sticky; top: 0; background: #1a1a2e; z-index: 10;}
+        td { padding: 10px; background: rgba(255, 255, 255, 0.03); color: #ccc; white-space: nowrap; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        tr:hover td { background: rgba(255, 255, 255, 0.1); color: #fff; }
+        
+        .btn-action { text-decoration: none; font-weight: bold; margin-right: 5px; transition: 0.3s; font-size: 1.2rem;}
+        .edit-link { color: var(--neon-blue); }
+        .delete-link { color: var(--neon-red); }
+        
+        /* SAYFALAMA */
+        .pagination { display: flex; justify-content: center; align-items: center; margin-top: 20px; gap: 10px; padding-bottom: 30px; }
+        .page-link { padding: 10px 15px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--neon-blue); color: var(--neon-blue); text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.3s; }
+        .page-link:hover { background: var(--neon-blue); color: #000; box-shadow: 0 0 15px var(--neon-blue); }
+        .current-page { padding: 10px 15px; background: var(--neon-purple); color: white; border-radius: 5px; font-weight: bold; box-shadow: 0 0 10px var(--neon-purple); }
+        
+        /* NAVBAR (YENİ EKLENDİ) */
+        .navbar {
+            width: 100%; 
+            max-width: 1800px; 
+            padding: 15px 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--glass-border);
+            border-radius: 10px;
+        }
+        .logout-btn {
+            color: var(--neon-red); 
+            text-decoration: none; 
+            border: 1px solid var(--neon-red); 
+            padding: 8px 20px; 
+            border-radius: 5px; 
+            transition: 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+        }
+        .logout-btn:hover {
+            background: var(--neon-red);
+            color: white;
+            box-shadow: 0 0 15px var(--neon-red);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div style="font-family: 'Orbitron'; color: var(--neon-blue); font-size: 1.5rem; letter-spacing: 2px;">ATS PANEL</div>
+        
+        <div style="display:flex; align-items:center; gap:15px;">
+            {% if user.is_authenticated %}
+                <span style="color: var(--neon-purple); font-weight: bold; font-size: 1rem;">Hoşgeldin, {{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="logout-btn">ÇIKIŞ YAP</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="logout-btn" style="color:var(--neon-blue); border-color:var(--neon-blue);">GİRİŞ YAP</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <h1>Yayın Yönetim Paneli</h1>
+
+    <div class="card quick-action-card">
+        <h3 style="color:white; margin-right:10px;">ID ile İşlem:</h3>
+        <form action="" method="GET" style="display:flex; gap:10px; align-items:center;">
+            <input type="number" name="duzenle" class="quick-input" placeholder="ID Girin..." required>
+            <button type="submit" class="btn-save" style="padding:10px 20px; width:auto; margin-top:0;">Düzenle</button>
+        </form>
+        
+        <div style="display:flex; gap:10px; align-items:center;">
+            <input type="number" id="deleteIdInput" class="quick-input" placeholder="ID Girin...">
+            <button onclick="manualDelete()" class="btn-save btn-delete-manual" style="margin-top:0;">SİL</button>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="card">
+            <h2 style="color:var(--neon-blue); margin-bottom:1rem;">{% if edit_obj %}Kayıt Düzenle: #{{edit_obj.id}}{% else %}Yeni Kayıt Ekle{% endif %}</h2>
+            <form method="POST" action="{% url 'index' %}">
+                {% csrf_token %}
+                {% if edit_obj %} <input type="hidden" name="kayit_id" value="{{ edit_obj.id }}"> {% endif %}
+
+                <div class="form-section">
+                    <div class="form-group"><label>Kullanıcı Adı *</label><input type="text" name="user_name" value="{{ edit_obj.user_name|default:'' }}" required></div>
+                    <div class="form-group"><label>Belge Adı</label><input type="text" name="document" value="{{ edit_obj.document|default:'' }}"></div>
+                    <div class="form-group"><label>Çeyreklik</label><input type="text" name="ceyreklik" value="{{ edit_obj.ceyreklik|default:'' }}"></div>
+                    <div class="form-group"><label>Yayın Cins (ID)</label><input type="number" name="yayin_cins" value="{{ edit_obj.yayin_cins|default:'0' }}"></div>
+
+                    <div class="form-group"><label>Kişi Puanı *</label><input type="number" name="kisi" step="0.01" value="{{ edit_obj.kisi|stringformat:'f'|default:'' }}" required></div>
+                    <div class="form-group"><label>Adet *</label><input type="number" name="tane" step="0.01" value="{{ edit_obj.tane|stringformat:'f'|default:'' }}" required></div>
+                    <div class="form-group"><label>Kişi Ham Puan</label><input type="number" name="kisi_ham_puan" step="0.01" value="{{ edit_obj.kisi_ham_puan|stringformat:'f'|default:'0' }}"></div>
+                    <div class="form-group"><label>Kişi Net Puan</label><input type="number" name="kisi_net_puan" step="0.01" value="{{ edit_obj.kisi_net_puan|stringformat:'f'|default:'0' }}"></div>
+                    
+                    <div class="form-group"><label>Birim Ham Puan</label><input type="number" name="birim_ham_puan" step="0.01" value="{{ edit_obj.birim_ham_puan|stringformat:'f'|default:'' }}"></div>
+                    <div class="form-group"><label>Birim Net Puan</label><input type="number" name="birim_net_puan" step="0.01" value="{{ edit_obj.birim_net_puan|stringformat:'f'|default:'' }}"></div>
+                    <div class="form-group"><label>Birim Gerekçe</label><input type="text" name="birim_gerekce" value="{{ edit_obj.birim_gerekce|default:'' }}"></div>
+                    <div class="form-group"><label>Per ID</label><input type="number" name="per_id" value="{{ edit_obj.per_id|default:'0' }}"></div>
+
+                    <div class="form-group"><label>Komisyon Ham P.</label><input type="number" name="komisyon_ham_puan" step="0.01" value="{{ edit_obj.komisyon_ham_puan|stringformat:'f'|default:'' }}"></div>
+                    <div class="form-group"><label>Komisyon Net P.</label><input type="number" name="komisyon_net_puan" step="0.01" value="{{ edit_obj.komisyon_net_puan|stringformat:'f'|default:'' }}"></div>
+                    <div class="form-group"><label>Komisyon Gerekçe</label><input type="text" name="komisyon_gerekce" value="{{ edit_obj.komisyon_gerekce|default:'' }}"></div>
+                    <div class="form-group"><label>Başvuru Dönemi</label><input type="number" name="basvuru_donemi" value="{{ edit_obj.basvuru_donemi|default:'' }}"></div>
+
+                    <div class="form-group full-width"><label>Kişi İtiraz Gerekçe</label><input type="text" name="kisi_itiraz_gerekce" value="{{ edit_obj.kisi_itiraz_gerekce|default:'' }}"></div>
+                    
+                    <div class="form-group full-width" style="display:flex; gap:10px;">
+                        {% if edit_obj %}
+                            <button type="submit" class="btn-save btn-update" style="flex:2">GÜNCELLE</button>
+                            <a href="{% url 'index' %}" class="btn-cancel" style="flex:1">İptal</a>
+                        {% else %}
+                            <button type="submit" class="btn-save" style="width:100%">KAYDET</button>
+                        {% endif %}
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card list-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="color:white;">İŞLEM</th>
+                        <th>ID</th>
+                        <th>Kullanıcı Adı</th>
+                        <th>Kişi Puanı</th>
+                        <th>Adet</th>
+                        <th>Çeyreklik</th>
+                        <th>Belge Adı</th>
+                        <th>Birim Gerekçe</th>
+                        <th>Birim Ham P.</th>
+                        <th>Birim Net P.</th>
+                        <th>Kişi Ham P.</th>
+                        <th>Kişi İtiraz</th>
+                        <th>Komisyon Gerekçe</th>
+                        <th>Kom. Ham P.</th>
+                        <th>Kom. Net P.</th>
+                        <th>Per ID</th>
+                        <th>Yayın Cins</th>
+                        <th>Kişi Net P.</th>
+                        <th>Başvuru Dön.</th>
+                        <th>Tarih</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for yayin in yayinlar %}
+                    <tr>
+                        <td>
+                            <a href="?duzenle={{ yayin.id }}" class="edit-link" title="Düzenle">✏️</a>
+                            <a href="{% url 'sil' yayin.id %}" class="delete-link" onclick="return confirm('{{ yayin.id }} nolu kaydı silmek istediğine emin misin?');" title="Sil">🗑️</a>
+                        </td>
+                        <td style="color:var(--neon-purple); font-weight:bold;">{{ yayin.id }}</td>
+                        <td>{{ yayin.user_name }}</td>
+                        <td>{{ yayin.kisi }}</td>
+                        <td>{{ yayin.tane }}</td>
+                        <td>{{ yayin.ceyreklik|default:"-" }}</td>
+                        
+                        <td style="white-space: normal; min-width: 200px;">{{ yayin.document }}</td>
+                        <td title="{{ yayin.birim_gerekce }}">{{ yayin.birim_gerekce|default:"-"|truncatechars:15 }}</td>
+                        
+                        <td>{{ yayin.birim_ham_puan|default:"-" }}</td>
+                        <td>{{ yayin.birim_net_puan|default:"-" }}</td>
+                        <td>{{ yayin.kisi_ham_puan }}</td>
+                        
+                        <td title="{{ yayin.kisi_itiraz_gerekce }}">{{ yayin.kisi_itiraz_gerekce|default:"-"|truncatechars:15 }}</td>
+                        <td title="{{ yayin.komisyon_gerekce }}">{{ yayin.komisyon_gerekce|default:"-"|truncatechars:15 }}</td>
+                        
+                        <td>{{ yayin.komisyon_ham_puan|default:"-" }}</td>
+                        <td>{{ yayin.komisyon_net_puan|default:"-" }}</td>
+                        <td>{{ yayin.per_id }}</td>
+                        <td>{{ yayin.yayin_cins }}</td>
+                        <td>{{ yayin.kisi_net_puan }}</td>
+                        <td>{{ yayin.basvuru_donemi|default:"-" }}</td>
+                        <td>{{ yayin.olusturma_zamani|date:"d.m.Y H:i" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="20" style="text-align:center; padding:2rem;">Veritabanında kayıt bulunamadı.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <div class="pagination">
+                {% if yayinlar.has_previous %}
+                    <a href="?page=1" class="page-link">&laquo; İlk</a>
+                    <a href="?page={{ yayinlar.previous_page_number }}" class="page-link">Önceki</a>
+                {% endif %}
+
+                <span class="current-page">
+                    Sayfa {{ yayinlar.number }} / {{ yayinlar.paginator.num_pages }}
+                </span>
+
+                {% if yayinlar.has_next %}
+                    <a href="?page={{ yayinlar.next_page_number }}" class="page-link">Sonraki</a>
+                    <a href="?page={{ yayinlar.paginator.num_pages }}" class="page-link">Son &raquo;</a>
+                {% endif %}
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        function manualDelete() {
+            var id = document.getElementById('deleteIdInput').value;
+            if (id) {
+                if(confirm(id + ' numaralı kaydı silmek istediğine emin misin?')) {
+                    window.location.href = "/sil/" + id + "/";
+                }
+            } else {
+                alert("Lütfen silinecek bir ID girin.");
+            }
+        }
+    </script>
+
+</body>
+</html>
